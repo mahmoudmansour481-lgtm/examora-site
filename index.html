@@ -264,10 +264,8 @@ html[data-theme=glass] .phone{background:rgba(255,255,255,.55);border:1px solid 
 @media (max-width:560px){.cta .btn.big{width:100%;padding:14px 18px}.wafab{padding:0;width:54px;min-height:54px;justify-content:center}.wafab span{display:none}.wafab svg{width:28px;height:28px;flex-basis:28px}}
 .mw h4 .demo{display:inline-block;font-style:normal;font-weight:600;font-size:11px;color:var(--pine);background:color-mix(in srgb,var(--saff) 24%,transparent);border-radius:99px;padding:0 8px;margin-inline-start:6px;vertical-align:middle}
 .forms.one{grid-template-columns:minmax(0,680px);justify-content:center}
-.xlab{font-weight:600;font-size:13.5px;color:var(--mut);margin:4px 0 8px}
-.xchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
-.xchip{font:inherit;font-weight:600;font-size:14px;min-height:40px;padding:6px 16px;border-radius:99px;border:1.5px solid color-mix(in srgb,var(--pine) 35%,transparent);background:color-mix(in srgb,var(--saff) 14%,#fff);color:var(--pine2);cursor:pointer}
-.xchip:hover{border-color:var(--pine);background:color-mix(in srgb,var(--saff) 28%,#fff)}
+.gh{font-size:13.5px;color:var(--mut);margin:10px 0 0}
+.gh-btn{display:inline-block;font-weight:700;color:var(--pine);text-underline-offset:3px;cursor:pointer;padding:4px 0;min-height:32px}
 .wafab{position:fixed;z-index:30;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 20px 0 16px;border-radius:99px;background:#0f7a4a;color:#fff;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 12px 28px rgba(0,0,0,.28);transition:opacity .25s,transform .25s}
 .wafab svg{width:24px;height:24px;flex:0 0 24px}
 .wafab:hover{background:#0b6139}
@@ -372,11 +370,11 @@ html[data-theme=glass] .tag.t{background:#e3e0ff;color:var(--pine2)}
       <form class="fcard" id="start-student" novalidate>
         <span class="tag s" data-t="fsTag"></span>
         <h3 data-t="fsH"></h3><p class="sub" data-t="fsP"></p>
-        <div id="s_chipsBox" class="hide"><div class="xlab" data-t="chipsT"></div><div class="xchips" id="s_chips" role="group"></div></div>
         <div id="fsBody">
           <label for="s_name" data-t="fName"></label><input id="s_name" autocomplete="name" maxlength="100" required>
           <label for="s_phone" data-t="fPhone"></label><input id="s_phone" inputmode="tel" autocomplete="tel" dir="ltr" maxlength="20" required>
           <div class="two"><div><label for="s_cur" data-t="fCur"></label><select id="s_cur" required></select></div><div><label for="s_grade" data-t="fGrade"></label><select id="s_grade" required></select></div></div>
+          <p class="gh"><span data-t="gradeHelp"></span> <a class="gh-btn" id="gradeWa" target="_blank" rel="noopener" data-t="gradeBtn"></a></p>
           <div id="s_trackBox" class="hide"><label for="s_track" data-t="fTrack"></label><select id="s_track"></select></div>
           <div class="hpw" aria-hidden="true"><label for="s_web">web</label><input id="s_web" tabindex="-1" autocomplete="off"></div>
           <button class="btn blue" type="submit" id="s_go" data-t="fsGo"></button>
@@ -534,10 +532,12 @@ html[data-theme=glass] .tag.t{background:#e3e0ff;color:var(--pine2)}
       tgoEye: 'ابدأ كمدرس',
       tgoH: 'جرّب Examora مع طلابك',
       tgoP: 'اطلب حساب تجريبي، ونبعتلك بيانات الدخول على واتساب.',
-      chipsT: 'امتحانات متاحة دلوقتي',
       waFloat: 'واتساب',
       fbFoot: 'صفحتنا على فيسبوك',
       waHelloS: 'السلام عليكم، عايز أعرف أكتر عن امتحان تحديد المستوى في Examora.',
+      gradeHelp: 'لو سنتك الدراسية مش موجودة،',
+      gradeBtn: 'اضغط هنا أو ابعت لنا',
+      waGrade: 'السلام عليكم، سنتي الدراسية مش موجودة في فورم امتحان تحديد المستوى على Examora.\nالسنة الدراسية: \nالمنهج: ',
       copy: 'Examora'
     },
     en: {
@@ -622,10 +622,12 @@ html[data-theme=glass] .tag.t{background:#e3e0ff;color:var(--pine2)}
       tgoEye: 'Start as a teacher',
       tgoH: 'Try Examora with your students',
       tgoP: 'Request a trial account and we send your sign-in on WhatsApp.',
-      chipsT: 'Available now',
       waFloat: 'WhatsApp',
       fbFoot: 'Our Facebook page',
       waHelloS: 'Hello, I would like to know more about the Examora placement test.',
+      gradeHelp: 'If your school year is not listed,',
+      gradeBtn: 'tap here or message us',
+      waGrade: 'Hello, my school year is not listed in the Examora placement test form.\nSchool year: \nCurriculum: ',
       copy: 'Examora'
     }
   };
@@ -758,6 +760,7 @@ html[data-theme=glass] .tag.t{background:#e3e0ff;color:var(--pine2)}
     var n = waNumber(), a = $('waFoot'), f = $('waFloat'), fb = safeLink(typeof EXAMORA_FACEBOOK === 'string' ? EXAMORA_FACEBOOK : '');
     a.classList.toggle('hide', !n); f.classList.toggle('hide', !n);
     if (n) { a.setAttribute('href', 'https://wa.me/' + n + '?text=' + encodeURIComponent(t('waHello'))); f.setAttribute('href', 'https://wa.me/' + n + '?text=' + encodeURIComponent(t('waHelloS'))); f.setAttribute('aria-label', t('waFoot')); }
+    var g = $('gradeWa'); g.classList.toggle('hide', !n); if (n) g.setAttribute('href', 'https://wa.me/' + n + '?text=' + encodeURIComponent(t('waGrade')));
     $('fbFoot').classList.toggle('hide', !fb); if (fb) $('fbFoot').setAttribute('href', fb);
   }
 
@@ -777,24 +780,12 @@ html[data-theme=glass] .tag.t{background:#e3e0ff;color:var(--pine2)}
     var s = SITE || { students: [], teachers: [] }, cur = $('s_cur').value;
     var sc = $('s_cur'); sc.textContent = ''; sc.appendChild(opt('', t('choose')));
     s.students.forEach(function (c) { sc.appendChild(opt(c.code, c.name)); }); if (cur) sc.value = cur;
-    fillGrades(); fillChips();
+    fillGrades();
     var tcur = $('t_cur').value, tc = $('t_cur'); tc.textContent = ''; tc.appendChild(opt('', t('choose')));
     s.teachers.forEach(function (c) { tc.appendChild(opt(c.code, c.name)); }); if (tcur) tc.value = tcur;
     fillSubjects();
     if (SITE && !s.students.length) say('s_msg', t('soon'), ''); else if ($('s_msg').textContent === T.ar.soon || $('s_msg').textContent === T.en.soon) say('s_msg', '');
     $('t_lang').value = $('t_lang').getAttribute('data-touched') ? $('t_lang').value : LANG;
-  }
-  function fillChips() {   // exam chips beside the student form: read from the server's list (students[].subjects = subjects whose placement exam exists); nothing is invented here
-    var box = $('s_chips'), done = {}; box.textContent = '';
-    ((SITE && SITE.students) || []).forEach(function (c) {
-      (c.subjects || []).forEach(function (n) {
-        n = String(n || '').trim(); if (!n || done[c.code + '|' + n]) return; done[c.code + '|' + n] = 1;
-        var b = el('button', { type: 'button', 'class': 'xchip', text: n });
-        b.addEventListener('click', function () { var sel = $('s_cur'); sel.value = c.code; sel.dispatchEvent(new Event('change')); });
-        box.appendChild(b);
-      });
-    });
-    $('s_chipsBox').classList.toggle('hide', !box.children.length);
   }
   function fillGrades() {
     var c = (SITE ? SITE.students : []).filter(function (x) { return x.code === $('s_cur').value; })[0], g = $('s_grade'), cur = g.value; g.textContent = '';
